@@ -1,0 +1,206 @@
+/* =====================================================================
+   SMART STEM ROOM — LỚP GIAO DIỆN ĐÁP ỨNG
+   Nạp SAU style.css (xem main.jsx) nên ghi đè được các quy tắc cũ.
+   Mốc chính:  >1700 màn hình lớn | ≤1050 laptop nhỏ/iPad ngang |
+               ≤900 iPad dọc (menu dạng ngăn kéo) | ≤700 điện thoại | ≤380 máy rất nhỏ
+   ===================================================================== */
+
+/* ---------- Nền tảng chung ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+img, svg, video, canvas { max-width: 100%; }
+button, a, .nav-item, .login-role-card { touch-action: manipulation; } /* bỏ trễ 300ms / zoom khi chạm đúp */
+
+.app-shell { min-height: 100vh; min-height: 100dvh; }  /* dvh: không bị thanh địa chỉ Safari/Chrome che */
+.main { min-width: 0; }
+.page-heading > * { min-width: 0; }
+.table-wrap { -webkit-overflow-scrolling: touch; }
+.login-page {
+  min-height: 100vh; min-height: 100dvh;
+  padding-top: max(32px, env(safe-area-inset-top));
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+}
+
+/* Thanh công cụ trong trang Quản lí kệ */
+.shelf-toolbar { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.tab-group { overflow-x: auto; scrollbar-width: none; }
+.tab-group::-webkit-scrollbar { display: none; }
+.tab-btn { white-space: nowrap; flex-shrink: 0; }
+
+/* Ngăn kéo menu: mặc định ẩn (chỉ dùng ≤900px) */
+.sidebar { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.sidebar-backdrop { display: none; }
+
+/* ---------- Màn hình lớn / MacBook Pro 16" ---------- */
+@media (min-width: 1700px) {
+  .content { max-width: 1640px; }
+}
+
+/* ---------- Laptop nhỏ, iPad ngang ---------- */
+@media (max-width: 1050px) {
+  .history-summary-grid { grid-template-columns: repeat(2, 1fr); }
+  .login-shell { max-width: 700px; }
+}
+
+/* ---------- iPad dọc và nhỏ hơn: menu dạng ngăn kéo ---------- */
+@media (max-width: 900px) {
+  .sidebar {
+    height: 100vh; height: 100dvh;
+    width: min(300px, 86vw);
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    z-index: 60;
+    padding-top: calc(22px + env(safe-area-inset-top));
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    padding-left: max(16px, env(safe-area-inset-left));
+  }
+  .sidebar.open { transform: translateX(0); box-shadow: 10px 0 34px rgba(0, 0, 0, .38); }
+  .close-nav { display: grid; place-items: center; margin-left: auto; width: 40px; height: 40px; border: 0; background: none; color: #fff; }
+  .nav-item { min-height: 46px; font-size: 14px; }
+
+  .sidebar-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 50;
+    background: rgba(10, 22, 36, .55);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .sidebar-backdrop.show { opacity: 1; pointer-events: auto; }
+  body.nav-open { overflow: hidden; }
+
+  .main { margin-left: 0; width: 100%; }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    height: calc(60px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  }
+  .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -8px; border: 0; background: none; color: #43566b; }
+  .breadcrumb { min-width: 0; font-size: 12px; }
+  .breadcrumb b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .content { padding: 26px 22px 40px; }
+}
+
+/* ---------- Điện thoại (iPhone / Android) ---------- */
+@media (max-width: 700px) {
+  .content {
+    padding: 20px 14px calc(32px + env(safe-area-inset-bottom));
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+  }
+  footer { padding: 15px 14px calc(15px + env(safe-area-inset-bottom)); }
+
+  /* Chữ đủ lớn để đọc (bản máy tính dùng 9–11px) */
+  .page-heading { gap: 12px; }
+  .page-heading h1 { font-size: 22px; }
+  .page-heading p { font-size: 13px; }
+  .eyebrow { font-size: 10px; }
+  .panel-head h3, .panel h3 { font-size: 15px; }
+  .panel-head p, .form-intro { font-size: 12px; }
+  .stat-label { font-size: 12px; }
+  .stat-hint { font-size: 11px; }
+  .status-line, .notice { font-size: 12px; }
+  .info-callout { font-size: 11px; }
+  th { font-size: 11px; }
+  td, td b { font-size: 13px; }
+  td small { font-size: 11px; }
+  .status-pill { font-size: 11px; padding: 6px 10px; }
+  .locker-card h3 { font-size: 15px; }
+  .locker-card p, .locker-summary span { font-size: 12px; }
+  .locker-meta, .small-muted { font-size: 11px; }
+  .history-card-label { font-size: 12px; }
+  .form-grid label, .login-code-label { font-size: 12px; }
+  .session-option b, .period-card b { font-size: 13px; }
+  .session-option small, .period-card span, .period-card small { font-size: 11px; }
+  .code-box { font-size: 11px; }
+
+  /* Vùng chạm tối thiểu ~44px */
+  .primary-btn, .secondary-btn, .danger-btn { min-height: 44px; font-size: 13px; padding: 11px 16px; }
+  .approve-btn, .reject-btn, .reset-btn { min-height: 38px; min-width: 38px; padding: 8px 12px; font-size: 12px; }
+  .text-btn { font-size: 12px; padding: 10px 4px; }
+  .expand-btn { min-height: 36px; font-size: 11px; }
+  .tab-btn { min-height: 44px; padding: 12px 14px; font-size: 13px; }
+  .login-code-eye { min-width: 44px; }
+  .action-group { flex-wrap: wrap; }
+  .shelf-toolbar { justify-content: stretch; }
+  .shelf-toolbar > * { flex: 1 1 100%; }
+
+  /* Ô nhập ≥16px: iPhone sẽ không tự phóng to khi chạm vào ô */
+  input, select, textarea,
+  .search-input, .filter-select, .form-grid input, .form-grid select, .login-code-field input {
+    font-size: 16px !important;
+  }
+  input:not([type="checkbox"]):not([type="radio"]), select { min-height: 44px; }
+  input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; }
+
+  /* Bộ lọc / tìm kiếm xếp dọc */
+  .filter-bar { gap: 8px; }
+  .search-input { min-width: 0; flex: 1 1 100%; width: 100%; }
+  .filter-select { flex: 1 1 calc(50% - 8px); min-width: 0; }
+
+  /* Lưới */
+  .history-summary-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .locker-summary { gap: 8px; }
+  .welcome-banner { min-height: 0; }
+
+  /* Camera */
+  .camera-active-container { height: 260px; }
+  .camera-controls > * { flex: 1 1 100%; }
+
+  /* Hộp thoại dạng "tờ kéo lên" từ đáy màn hình, cuộn được khi dài */
+  .modal-overlay { padding: 0; place-items: end center; }
+  .modal-card {
+    max-width: 100%; max-height: 92vh; max-height: 92dvh; overflow-y: auto;
+    border-radius: 18px 18px 0 0;
+    padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+  .form-actions { flex-wrap: wrap; }
+  .form-actions > * { flex: 1 1 auto; }
+
+  /* Đăng nhập */
+  .login-page { padding-left: 12px; padding-right: 12px; place-items: start center; }
+  .login-lang-btn { top: max(12px, env(safe-area-inset-top)); right: 14px; }
+  .login-shell { margin-top: 44px; padding: 24px 18px 28px; border-radius: 16px; }
+  .login-desc { font-size: 13px; }
+  .login-section-label { font-size: 10px; }
+  .login-role-card { padding: 14px; min-height: 96px; }
+  .login-role-card b { font-size: 14px; }
+  .login-role-card small { font-size: 11px; }
+}
+
+/* ---------- Nút Đăng xuất trên header ---------- */
+@media (max-width: 700px) {
+  .logout-btn { min-height: 44px; font-size: 13px; }
+  .sidebar-lang { min-height: 44px; font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .logout-btn span { display: none; } /* chỉ còn biểu tượng cho vừa màn hình */
+  .logout-btn { padding: 10px 14px; }
+}
+
+/* ---------- Điện thoại rất nhỏ ---------- */
+@media (max-width: 520px) {
+  .banner-art { display: none; }
+}
+@media (max-width: 380px) {
+  .stats-grid, .sensor-grid { grid-template-columns: 1fr; }
+  .history-summary-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Điện thoại xoay ngang (chiều cao thấp) ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .login-page { place-items: start center; }
+  .login-shell { margin-top: 36px; }
+  .modal-card { max-height: 96vh; max-height: 96dvh; }
+  .camera-active-container { height: 200px; }
+}
+
+/* ---------- Thiết bị cảm ứng: bỏ hiệu ứng hover gây "dính" ---------- */
+@media (hover: none) {
+  .login-role-card:hover { transform: none; box-shadow: none; border-color: #dce4ed; }
+  .user-selector-btn:hover { background: white; border-color: #dce4ed; }
+}
+
+/* ---------- Giảm chuyển động theo cài đặt hệ thống ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, .sidebar-backdrop, .modal-card { transition: none; animation: none; }
+}
